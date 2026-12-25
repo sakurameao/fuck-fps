@@ -56,6 +56,14 @@ public final class BlockCullConfig {
         }
     }
 
+    public static int frameGenCount() {
+        try {
+            return CONFIG.frameGenCount.get();
+        } catch (Throwable ignored) {
+            return 2;
+        }
+    }
+
     public static boolean frameInterpolation() {
         try {
             return CONFIG.frameInterpolation.get();
@@ -80,6 +88,7 @@ public final class BlockCullConfig {
         public final ForgeConfigSpec.BooleanValue cubeFaceCulling;
         public final ForgeConfigSpec.BooleanValue cullOccludedEntities;
         public final ForgeConfigSpec.BooleanValue frameInterpolation;
+        public final ForgeConfigSpec.IntValue frameGenCount;
 
         Config(ForgeConfigSpec.Builder builder) {
             builder.push("blockcull");
@@ -101,6 +110,9 @@ public final class BlockCullConfig {
             cullOccludedEntities = builder
                     .comment("Do not render entities whose eye position is blocked by solid blocks from the camera (200 ms per-entity cache).")
                     .define("cullOccludedEntities", true);
+            frameGenCount = builder
+                    .comment("Number of output frames per real frame (2-6). 2 inserts one blended frame between A and B.")
+                    .defineInRange("frameGenCount", 2, 2, 6);
             frameInterpolation = builder
                     .comment("Simple frame generation: after each presented frame, render and present one extra frame at the interpolated partial tick. Doubles GPU cost per game loop.")
                     .define("frameInterpolation", true);
