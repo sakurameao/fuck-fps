@@ -11,34 +11,64 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Conservative visibility helper: an object is reported occluded only when every sample point
- * of its bounding box is blocked by an opaque (light-blocking) block from the camera.
- * Transparent / non-full blocks (glass, water, leaves, ...) never count as occluders.
+ * Conservative visibility helper.  For each face of the bounding box that points toward the
+ * camera (at most 3 faces: one per axis), a ray is cast from the camera to that face's center.
+ * The object is occluded only when every camera-facing face is blocked by an opaque
+ * (light-blocking) block.  Transparent / partial blocks never count as occluders.
  */
 public final class Visibility {
-
-    private static final double[][] CORNERS = {
-            {0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0},
-            {0, 0, 1}, {1, 0, 1}, {0, 1, 1}, {1, 1, 1},
-            {0.5, 0.5, 0.5}, {0.5, 0, 0.5}, {0.5, 1, 0.5},
-            {0.5, 0.5, 0}, {0.5, 0.5, 1}, {0, 0.5, 0.5}, {1, 0.5, 0.5}
-    };
 
     private Visibility() {
     }
 
-    /** True when any sampled point of the box has a clear line of sight from the camera. */
+    /** True when at least one camera-facing face of the box has a clear line of sight. */
     public static boolean anyPointVisible(Vec3 camera, Entity viewer, BlockGetter level, AABB box) {
-        for (double[] c : CORNERS) {
-            Vec3 p = new Vec3(
-                    box.f_82288_ + (box.f_82291_ - box.f_82288_) * c[0],
-                    box.f_82289_ + (box.f_82292_ - box.f_82289_) * c[1],
-                    box.f_82290_ + (box.f_82293_ - box.f_82290_) * c[2]);
-            if (rayVisible(camera, p, viewer, level)) {
+        double cx = camera.f_82479_;
+        double cy = camera.f_82480_;
+        double cz = camera.f_82481_;
+        double midX = (box.f_82288_ + box.f_82291_) * 0.5D;
+        double midY = (box.f_82289_ + box.f_82292_) * 0.5D;
+        double midZ = (box.f_82290_ + box.f_82293_) * 0.5D;
+
+        boolean tested = false;
+        // face perpendicular to X that the camera looks at
+        if (cx < box.f_82288_) {
+            tested = true;
+            if (rayVisible(camera, new Vec3(box.f_82288_, midY, midZ), viewer, level)) {
+                return true;
+            }
+        } else if (cx > box.f_82291_) {
+            tested = true;
+            if (rayVisible(camera, new Vec3(box.f_82291_, midY, midZ), viewer, level)) {
                 return true;
             }
         }
-        return false;
+        // face perpendicular to Y
+        if (cy < box.f_82289_) {
+            tested = true;
+            if (rayVisible(camera, new Vec3(midX, box.f_82289_, midZ), viewer, level)) {
+                return true;
+            }
+        } else if (cy > box.f_82292_) {
+            tested = true;
+            if (rayVisible(camera, new Vec3(midX, box.f_82292_, midZ), viewer, level)) {
+                return true;
+            }
+        }
+        // face perpendicular to Z
+        if (cz < box.f_82290_) {
+            tested = true;
+            if (rayVisible(camera, new Vec3(midX, midY, box.f_82290_), viewer, level)) {
+                return true;
+            }
+        } else if (cz > box.f_82293_) {
+            tested = true;
+            if (rayVisible(camera, new Vec3(midX, midY, box.f_82293_), viewer, level)) {
+                return true;
+            }
+        }
+        // camera inside the box, or no facing face: never cull
+        return !tested;
     }
 
     /** Walks the ray and only lets truly opaque blocks stop it. */
