@@ -50,10 +50,6 @@ public abstract class MinecraftFrameGenMixin {
         if (!BlockCullConfig.frameInterpolation() || !renderLevel) {
             return;
         }
-        // Double-rendering while a shader pack drives the pipeline breaks its state; stay off.
-        if (com.yuchao.blockcull.ShaderState.shaderPackActive()) {
-            return;
-        }
         Minecraft mc = (Minecraft) (Object) this;
         if (mc.f_91073_ == null || mc.f_91080_ != null || this.f_91012_) {
             return;
