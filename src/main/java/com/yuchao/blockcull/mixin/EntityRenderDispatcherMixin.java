@@ -26,8 +26,9 @@ public abstract class EntityRenderDispatcherMixin {
             return;
         }
         // With Iris/Oculus the same entity render runs in the shadow pass from the light's
-        // camera; our main-camera ray test would remove shadow casters there.
-        if (com.yuchao.blockcull.ShaderState.shaderPackActive()) {
+        // camera; our main-camera ray test would remove shadow casters there.  The main
+        // pass still uses the real camera, so culling stays enabled outside the shadow pass.
+        if (com.yuchao.blockcull.ShaderState.shaderPackActive() && com.yuchao.blockcull.ShaderState.shadowPass()) {
             return;
         }
         Minecraft mc = Minecraft.m_91087_();

@@ -2,22 +2,34 @@ package com.yuchao.blockcull;
 
 import java.lang.reflect.Method;
 
-/** Lazily resolves the Iris/Oculus "shader pack in use" flag without a hard dependency. */
+/** Lazily resolves the Iris/Oculus shader state without a hard dependency. */
 public final class ShaderState {
 
     private static volatile boolean resolved;
     private static volatile Object irisApi;
     private static volatile Method isShaderPackInUse;
+    private static volatile Method isRenderingShadowPass;
 
     private ShaderState() {
     }
 
     public static boolean shaderPackActive() {
+        if (!resolved) {
+            resolve();
+        }
+        return invoke(isShaderPackInUse);
+    }
+
+    /** True when Iris/Oculus is drawing the shadow map (rendering from the light's camera). */
+    public static boolean shadowPass() {
+        if (!resolved) {
+            resolve();
+        }
+        return invoke(isRenderingShadowPass);
+    }
+
+    private static boolean invoke(Method method) {
         try {
-            if (!resolved) {
-                resolve();
-            }
-            Method method = isShaderPackInUse;
             Object instance = irisApi;
             if (method == null || instance == null) {
                 return false;
@@ -35,13 +47,17 @@ public final class ShaderState {
         }
         try {
             Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-            Object instance = api.getMethod("getInstance").invoke(null);
-            Method method = api.getMethod("isShaderPackInUse");
-            irisApi = instance;
-            isShaderPackInUse = method;
+            irisApi = api.getMethod("getInstance").invoke(null);
+            isShaderPackInUse = api.getMethod("isShaderPackInUse");
+            try {
+                isRenderingShadowPass = api.getMethod("isRenderingShadowPass");
+            } catch (Throwable ignored) {
+                isRenderingShadowPass = null;
+            }
         } catch (Throwable ignored) {
             irisApi = null;
             isShaderPackInUse = null;
+            isRenderingShadowPass = null;
         } finally {
             resolved = true;
         }

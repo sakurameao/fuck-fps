@@ -32,8 +32,8 @@ public abstract class BlockEntityRenderDispatcherMixin {
                 Vec3 center = BeCullContext.center(blockEntity);
                 double distanceSqr = center.m_82554_(camera);
                 // The shadow pass renders block entities from the light camera; main-camera
-                // occlusion and the billboard LOD must not run there.
-                if (!com.yuchao.blockcull.ShaderState.shaderPackActive()) {
+                // occlusion and the billboard LOD must not run there.  Main pass keeps them.
+                if (!(com.yuchao.blockcull.ShaderState.shaderPackActive() && com.yuchao.blockcull.ShaderState.shadowPass())) {
                     if (BlockCullConfig.cullOccludedBlockEntities()) {
                         double max = BlockCullConfig.maxBlockEntityDistance();
                         if (distanceSqr > max * max) {

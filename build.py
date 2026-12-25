@@ -2,7 +2,7 @@
 """Build fuck fps (blockcull) without ForgeGradle.
 
 Usage: python build.py
-Output: D:\\minecraft\\fuck-fps\\build\\fuck fps-1.0.0.jar
+Output: D:\\minecraft\\fuck-fps\\build\\fuck fps-1.0.1.jar
 """
 import glob
 import os
@@ -20,7 +20,7 @@ JAVAC = r'D:\Java\jdk-21\jdk-21.0.6+7\bin\javac.exe'
 JAR = r'D:\Java\jdk-21\jdk-21.0.6+7\bin\jar.exe'
 
 OUT_CLASSES = os.path.join(ROOT, 'build', 'classes')
-OUT_JAR = os.path.join(ROOT, 'build', 'fuck fps-1.0.0.jar')
+OUT_JAR = os.path.join(ROOT, 'build', 'fuck fps-1.0.1.jar')
 
 SRC = [os.path.join(dp, f) for dp, _dn, fn in os.walk(os.path.join(ROOT, 'src', 'main', 'java'))
        for f in fn if f.endswith('.java')]
