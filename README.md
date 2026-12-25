@@ -1,0 +1,30 @@
+# fuck fps (blockcull)
+
+Minecraft 1.20.1 Forge 客户端剔除/性能模组。
+
+## 功能
+
+- 静态 Bedrock 模型（TaCZ 方块实体）内部：剔除同一骨骼内相邻 cube 完全覆盖的面。
+- 方块实体：相机到中心的方块射线遮挡剔除 + 最大距离剔除（缓存 200ms）。
+- 远处 LOD：TaCZ 装饰方块实体超过距离阈值后用一个贴图 billboard 代替整模型。
+- 实体遮挡剔除：相机到实体眼睛被方块挡住则不渲染（非本地玩家）。
+- 简单插帧：每帧呈现后按上一帧/当前帧 partialTick 中点再渲染并呈现一帧。
+- 光影兼容：检测到 Iris/Oculus 光影包启用时，遮挡剔除、LOD、插帧自动停用，面剔除保留。
+
+## 配置
+
+`config/blockcull-client.toml`：
+
+| 键 | 默认 | 说明 |
+|---|---|---|
+| cullOccludedBlockEntities | true | 方块实体遮挡/距离剔除 |
+| maxBlockEntityDistance | 96.0 | 方块实体最大渲染距离 |
+| lodBillboard | true | 远处 billboard LOD |
+| lodDistance | 48.0 | LOD 触发距离 |
+| cubeFaceCulling | true | cube 面剔除 |
+| cullOccludedEntities | true | 实体遮挡剔除 |
+| frameInterpolation | true | 简单插帧（GPU 开销翻倍） |
+
+## 安装
+
+把 `fuck fps-1.0.0.jar` 放进 Forge 1.20.1 实例的 `mods/`，需要 TaCZ 1.2.0+。

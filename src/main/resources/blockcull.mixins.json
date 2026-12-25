@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.yuchao.blockcull.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "BlockEntityRenderDispatcherMixin",
+    "BedrockPartMixin",
+    "BedrockCubeBoxMixin",
+    "BedrockCubePerFaceMixin",
+    "EntityRenderDispatcherMixin",
+    "MinecraftFrameGenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
