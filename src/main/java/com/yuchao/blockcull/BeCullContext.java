@@ -16,7 +16,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class BeCullContext {
 
     private static final ThreadLocal<int[]> DEPTH = ThreadLocal.withInitial(() -> new int[1]);
-    private static final long TTL_NANOS = 200_000_000L;
+    private static final long TTL_NANOS = 100_000_000L;
     private static final WeakHashMap<BlockEntity, Cache> CACHE = new WeakHashMap<>();
 
     private BeCullContext() {
@@ -57,7 +57,7 @@ public final class BeCullContext {
         long now = System.nanoTime();
         Cache entry = CACHE.get(be);
         if (entry != null && now < entry.expire && entry.camera != null
-                && entry.camera.m_82554_(camera) < 16.0) {
+                && entry.camera.m_82554_(camera) < 0.25D) {
             return entry.occluded;
         }
         boolean occluded = false;
