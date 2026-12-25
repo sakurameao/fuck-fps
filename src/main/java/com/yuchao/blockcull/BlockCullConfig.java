@@ -56,6 +56,14 @@ public final class BlockCullConfig {
         }
     }
 
+    public static boolean showFrameStats() {
+        try {
+            return CONFIG.showFrameStats.get();
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
     public static int frameGenCount() {
         try {
             return CONFIG.frameGenCount.get();
@@ -89,6 +97,7 @@ public final class BlockCullConfig {
         public final ForgeConfigSpec.BooleanValue cullOccludedEntities;
         public final ForgeConfigSpec.BooleanValue frameInterpolation;
         public final ForgeConfigSpec.IntValue frameGenCount;
+        public final ForgeConfigSpec.BooleanValue showFrameStats;
 
         Config(ForgeConfigSpec.Builder builder) {
             builder.push("blockcull");
@@ -110,6 +119,9 @@ public final class BlockCullConfig {
             cullOccludedEntities = builder
                     .comment("Do not render entities whose eye position is blocked by solid blocks from the camera (200 ms per-entity cache).")
                     .define("cullOccludedEntities", true);
+            showFrameStats = builder
+                    .comment("Show the frame generation stats line in the HUD and debug screen.")
+                    .define("showFrameStats", true);
             frameGenCount = builder
                     .comment("Number of output frames per real frame (2-6). 2 inserts one blended frame between A and B.")
                     .defineInRange("frameGenCount", 2, 2, 6);

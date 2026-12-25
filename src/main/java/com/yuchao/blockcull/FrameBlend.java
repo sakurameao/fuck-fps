@@ -27,6 +27,12 @@ public final class FrameBlend {
     private static int texA = -1;
     private static int texB = -1;
     private static boolean hasPrev;
+    private static long windowStart = System.nanoTime();
+    private static int framesReal;
+    private static int framesGen;
+    private static int lastReal;
+    private static int lastShown;
+    private static int lastGen;
 
     private FrameBlend() {
     }
@@ -65,12 +71,33 @@ public final class FrameBlend {
             }
             // leave the real frame B in the back buffer for the vanilla swap
             drawTexture(mc, shader, texB, w, h, 1.0f);
+            int generated = hasPrev ? count - 1 : 0;
             int tmp = texA;
             texA = texB;
             texB = tmp;
             hasPrev = true;
+            note(generated);
         } catch (Throwable ignored) {
         }
+    }
+
+    private static void note(int generated) {
+        long now = System.nanoTime();
+        framesReal++;
+        framesGen += generated;
+        if (now - windowStart >= 1_000_000_000L) {
+            lastReal = framesReal;
+            lastGen = framesGen;
+            lastShown = framesReal + framesGen;
+            framesReal = 0;
+            framesGen = 0;
+            windowStart = now;
+        }
+    }
+
+    /** {real fps, displayed fps, generated per second} over the last completed second. */
+    public static int[] stats() {
+        return new int[]{lastReal, lastShown, lastGen};
     }
 
     private static int newTexture() {
