@@ -48,14 +48,6 @@ public final class BlockCullConfig {
         }
     }
 
-    public static boolean cullOccludedEntities() {
-        try {
-            return CONFIG.cullOccludedEntities.get();
-        } catch (Throwable ignored) {
-            return true;
-        }
-    }
-
     public static double resolutionScale() {
         try {
             return CONFIG.resolutionScale.get();
@@ -102,7 +94,6 @@ public final class BlockCullConfig {
         public final ForgeConfigSpec.BooleanValue lodBillboard;
         public final ForgeConfigSpec.DoubleValue lodDistance;
         public final ForgeConfigSpec.BooleanValue cubeFaceCulling;
-        public final ForgeConfigSpec.BooleanValue cullOccludedEntities;
         public final ForgeConfigSpec.BooleanValue frameInterpolation;
         public final ForgeConfigSpec.IntValue frameGenCount;
         public final ForgeConfigSpec.BooleanValue showFrameStats;
@@ -125,9 +116,6 @@ public final class BlockCullConfig {
             cubeFaceCulling = builder
                     .comment("Skip cube faces of static Bedrock models that are completely covered by an adjacent cube in the same bone.")
                     .define("cubeFaceCulling", true);
-            cullOccludedEntities = builder
-                    .comment("Do not render entities whose eye position is blocked by solid blocks from the camera (200 ms per-entity cache).")
-                    .define("cullOccludedEntities", true);
             resolutionScale = builder
                     .comment("Internal render resolution scale (0.25-1.0). Below 1.0 the world/GUI render at reduced resolution and are upscaled at present (GGTU classic style).")
                     .defineInRange("resolutionScale", 1.0D, 0.25D, 1.0D);

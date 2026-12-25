@@ -8,7 +8,6 @@
     "BedrockPartMixin",
     "BedrockCubeBoxMixin",
     "BedrockCubePerFaceMixin",
-    "EntityRenderDispatcherMixin",
     "MinecraftFrameGenMixin",
     "MinecraftResizeMixin"
   ],
