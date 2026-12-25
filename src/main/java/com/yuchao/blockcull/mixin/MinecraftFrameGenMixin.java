@@ -50,6 +50,10 @@ public abstract class MinecraftFrameGenMixin {
         if (!BlockCullConfig.frameInterpolation() || !renderLevel) {
             return;
         }
+        // Oculus/Iris pipelines do not survive a second full GameRenderer pass (white screen).
+        if (com.yuchao.blockcull.ShaderState.shaderPackActive()) {
+            return;
+        }
         Minecraft mc = (Minecraft) (Object) this;
         if (mc.f_91073_ == null || mc.f_91080_ != null || this.f_91012_) {
             return;
