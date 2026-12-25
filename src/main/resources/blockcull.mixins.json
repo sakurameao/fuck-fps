@@ -9,7 +9,8 @@
     "BedrockCubeBoxMixin",
     "BedrockCubePerFaceMixin",
     "EntityRenderDispatcherMixin",
-    "MinecraftFrameGenMixin"
+    "MinecraftFrameGenMixin",
+    "MinecraftResizeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

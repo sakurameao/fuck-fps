@@ -56,6 +56,14 @@ public final class BlockCullConfig {
         }
     }
 
+    public static double resolutionScale() {
+        try {
+            return CONFIG.resolutionScale.get();
+        } catch (Throwable ignored) {
+            return 0.75D;
+        }
+    }
+
     public static boolean showFrameStats() {
         try {
             return CONFIG.showFrameStats.get();
@@ -98,6 +106,7 @@ public final class BlockCullConfig {
         public final ForgeConfigSpec.BooleanValue frameInterpolation;
         public final ForgeConfigSpec.IntValue frameGenCount;
         public final ForgeConfigSpec.BooleanValue showFrameStats;
+        public final ForgeConfigSpec.DoubleValue resolutionScale;
 
         Config(ForgeConfigSpec.Builder builder) {
             builder.push("blockcull");
@@ -119,6 +128,9 @@ public final class BlockCullConfig {
             cullOccludedEntities = builder
                     .comment("Do not render entities whose eye position is blocked by solid blocks from the camera (200 ms per-entity cache).")
                     .define("cullOccludedEntities", true);
+            resolutionScale = builder
+                    .comment("Internal render resolution scale (0.25-1.0). Below 1.0 the world/GUI render at reduced resolution and are upscaled at present (GGTU classic style).")
+                    .defineInRange("resolutionScale", 0.75D, 0.25D, 1.0D);
             showFrameStats = builder
                     .comment("Show the frame generation stats line in the HUD and debug screen.")
                     .define("showFrameStats", true);
