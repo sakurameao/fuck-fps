@@ -27,4 +27,4 @@ Minecraft 1.20.1 Forge 客户端剔除/性能模组。
 
 ## 安装
 
-把 `fuck fps-1.0.1.jar` 放进 Forge 1.20.1 实例的 `mods/`，需要 TaCZ 1.2.0+。
+把 `fuck fps-1.0.2.jar` 放进 Forge 1.20.1 实例的 `mods/`，需要 TaCZ 1.2.0+。

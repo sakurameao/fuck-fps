@@ -65,14 +65,12 @@ public final class BeCullContext {
             Minecraft mc = Minecraft.m_91087_();
             ClientLevel level = mc.f_91073_;
             if (level != null && mc.f_91074_ != null) {
-                Vec3 delta = target.m_82546_(camera);
-                double len = Math.sqrt(delta.m_82554_(Vec3.f_82478_));
-                if (len > 0.6) {
-                    Vec3 to = camera.m_82549_(delta.m_82490_((len - 0.35) / len));
-                    BlockHitResult hit = level.m_45547_(new ClipContext(camera, to,
-                            ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.f_91074_));
-                    occluded = hit.m_6662_() != HitResult.Type.MISS;
-                }
+                BlockPos pos = be.m_58899_();
+                // Generous box around the block cell: tall decor models extend above it.
+                net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(
+                        pos.m_123341_() - 0.1, pos.m_123342_() - 0.1, pos.m_123343_() - 0.1,
+                        pos.m_123341_() + 1.1, pos.m_123342_() + 1.8, pos.m_123343_() + 1.1);
+                occluded = !Visibility.anyPointVisible(camera, mc.f_91074_, level, box);
             }
         } catch (Throwable ignored) {
         }

@@ -3,12 +3,10 @@ package com.yuchao.blockcull;
 import java.util.WeakHashMap;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** Solid-block line-of-sight test for entities, cached per entity for 200 ms. */
+/** Conservative solid-block visibility test for entities, cached per entity for 200 ms. */
 public final class EntityOcclusion {
 
     private static final long TTL_NANOS = 200_000_000L;
@@ -32,14 +30,10 @@ public final class EntityOcclusion {
         }
         boolean occluded = false;
         try {
-            Vec3 target = entity.m_20299_(1.0f);
-            if (target.m_82554_(camera) > 1.0) {
-                Vec3 delta = target.m_82546_(camera);
-                double len = Math.sqrt(delta.m_82554_(Vec3.f_82478_));
-                Vec3 to = camera.m_82549_(delta.m_82490_((len - 0.25) / len));
-                BlockHitResult hit = level.m_45547_(new ClipContext(camera, to,
-                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, viewer));
-                occluded = hit.m_6662_() != HitResult.Type.MISS;
+            AABB box = entity.m_20191_();
+            if (box != null && box.m_82399_().m_82554_(camera) > 1.0) {
+                // Cull only when the whole bounding box is blocked; any visible point keeps it.
+                occluded = !Visibility.anyPointVisible(camera, viewer, level, box);
             }
         } catch (Throwable ignored) {
         }
