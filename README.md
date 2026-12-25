@@ -1,4 +1,4 @@
-﻿# fuck fps (blockcull)
+# fuck fps (blockcull)
 
 Minecraft 1.20.1 Forge 客户端剔除/性能模组。
 
@@ -25,9 +25,9 @@ Minecraft 1.20.1 Forge 客户端剔除/性能模组。
 | cullOccludedEntities | true | 实体遮挡剔除 |
 | frameInterpolation | true | 帧混合插帧开关 |
 | frameGenCount | 2 | 每真实帧输出帧数（2–6） |
-| resolutionScale | 0.75 | 内部渲染分辨率缩放（0.25–1.0，1.0 关闭）；降低后主渲染目标变小、呈现时放大（GGTU classic 风格） |
+| resolutionScale | 1.0 | 内部渲染分辨率缩放（0.25–1.0，1.0 关闭）；低于 1.0 时主渲染目标变小、呈现时放大（GGTU classic 风格），GUI 会变糊/错位，谨慎使用 |
 | showFrameStats | true | HUD / F3 显示帧生成统计 |
 
 ## 安装
 
-把 `fuck fps-1.0.9.jar` 放进 Forge 1.20.1 实例的 `mods/`，需要 TaCZ 1.2.0+。
+把 `fuck fps-1.0.10.jar` 放进 Forge 1.20.1 实例的 `mods/`，需要 TaCZ 1.2.0+。

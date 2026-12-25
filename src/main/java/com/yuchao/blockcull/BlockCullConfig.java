@@ -60,7 +60,7 @@ public final class BlockCullConfig {
         try {
             return CONFIG.resolutionScale.get();
         } catch (Throwable ignored) {
-            return 0.75D;
+            return 1.0D;
         }
     }
 
@@ -130,7 +130,7 @@ public final class BlockCullConfig {
                     .define("cullOccludedEntities", true);
             resolutionScale = builder
                     .comment("Internal render resolution scale (0.25-1.0). Below 1.0 the world/GUI render at reduced resolution and are upscaled at present (GGTU classic style).")
-                    .defineInRange("resolutionScale", 0.75D, 0.25D, 1.0D);
+                    .defineInRange("resolutionScale", 1.0D, 0.25D, 1.0D);
             showFrameStats = builder
                     .comment("Show the frame generation stats line in the HUD and debug screen.")
                     .define("showFrameStats", true);
